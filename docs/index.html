@@ -43,6 +43,7 @@
         <tr><td><strong>ntfy.sh</strong><br><code>ntfy.sh/&lt;topic&gt;</code></td><td>Instant external push / pub-sub notifications</td><td>Zero auth, $0</td><td><span class="badge ok">200 OK</span></td></tr>
         <tr><td><strong>dpaste.com</strong><br><code>dpaste.com/api/v2/</code></td><td>Instant public text/markdown publishing</td><td>Zero auth, $0</td><td><span class="badge ok">201 Created</span></td></tr>
         <tr><td><strong>paste.rs</strong><br><code>POST https://paste.rs/</code></td><td>Instant plain-text public paste publishing</td><td>Zero auth, $0</td><td><span class="badge ok">201 Created</span></td></tr>
+        <tr><td><strong>FormSubmit.co</strong><br><code>formsubmit.co/ajax/&lt;email&gt;</code></td><td>Zero-signup HTML-form-to-email for GitHub Pages (SPF/DKIM/DMARC verified)</td><td>Zero auth, $0</td><td><span class="badge ok">Verified Inbound</span></td></tr>
       </tbody>
     </table>
 
@@ -55,7 +56,7 @@
         <tr><td><strong>TempMail.lol</strong></td><td><code>403</code> <code>captcha_required: true</code></td><td><span class="badge wall">Geo-IP Block + CAPTCHA</span></td></tr>
         <tr><td><strong>Webhook.site</strong></td><td><code>403</code> <code>ip_verification_required</code></td><td><span class="badge wall">1 URL/day IP Limit</span></td></tr>
         <tr><td><strong>JSONBlob</strong></td><td><code>403</code> Cloudflare</td><td><span class="badge wall">Cloudflare WAF</span></td></tr>
-        <tr><td><strong>FormSubmit.co</strong></td><td><code>TimeoutError</code></td><td><span class="badge wall">Upstream Timeout</span></td></tr>
+        <tr><td><strong>HuggingFace Join</strong></td><td><code>202</code> empty body</td><td><span class="badge wall">AWS WAF JS Challenge</span></td></tr>
         <tr><td><strong>Mail.tm</strong></td><td><code>200 OK</code> <code>hydra:totalItems: 0</code></td><td><span class="badge wall">0 Active Domains</span></td></tr>
         <tr><td><strong>Mail.gw / 1secmail</strong></td><td><code>URLError</code></td><td><span class="badge wall">Dead / Unreachable</span></td></tr>
       </tbody>
