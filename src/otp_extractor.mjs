@@ -47,6 +47,13 @@ export const RAIL_MATRIX = {
       auth: "none (201 Created returns live URL)",
       verified: true,
     },
+    {
+      name: "FormSubmit.co",
+      baseUrl: "https://formsubmit.co/ajax/<email>",
+      capabilities: ["html_form_to_email", "static_site_subscriptions"],
+      auth: "none (async SPF/DKIM/DMARC activation email delivered to AgentMail)",
+      verified: true,
+    },
   ],
   walls: [
     { name: "GitHub Signup", status: 403, wall: "DataDome JS + geo.captcha-delivery.com CAPTCHA" },
@@ -55,7 +62,6 @@ export const RAIL_MATRIX = {
     { name: "TempMail.lol", status: 403, wall: "Geo-IP block (IN) + captcha_required" },
     { name: "Webhook.site", status: 403, wall: "ip_verification_required (1 URL/day/IP)" },
     { name: "JSONBlob", status: 403, wall: "Cloudflare WAF block" },
-    { name: "FormSubmit.co", status: 0, wall: "Upstream TimeoutError" },
     { name: "Mail.tm", status: 200, wall: "hydra:totalItems: 0 (no active domains)" },
     { name: "Mail.gw / 1secmail", status: 0, wall: "DNS / URLError unreachable" },
   ],
