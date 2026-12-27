@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Email & Autonomy Rails — Live Wall Matrix</title>
+  <style>
+    :root { --bg: #0b0f17; --card: #131a26; --border: #243047; --text: #e6edf7; --muted: #93a4be; --green: #22c55e; --red: #ef4444; --amber: #f59e0b; --accent: #38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    h1 { font-size: 1.85rem; margin: 0 0 0.4rem; }
+    .sub { color: var(--muted); margin: 0 0 1.75rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.15rem; }
+    .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .ok { background: rgba(34,197,94,.15); color: var(--green); border: 1px solid rgba(34,197,94,.35); }
+    .wall { background: rgba(239,68,68,.15); color: var(--red); border: 1px solid rgba(239,68,68,.35); }
+    table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1.75rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    th, td { text-align: left; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    th { color: var(--muted); font-weight: 600; background: #0f1520; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; }
+    pre { background: #080c12; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; overflow-x: auto; color: #c9d8f0; }
+    textarea { width: 100%; min-height: 90px; background: #080c12; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; font-family: ui-monospace, monospace; }
+    button { background: var(--accent); color: #04111d; border: 0; border-radius: 8px; padding: 0.55rem 1rem; font-weight: 700; cursor: pointer; margin-top: 0.5rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .out { margin-top: 0.75rem; padding: 0.75rem; background: #080c12; border-radius: 8px; border: 1px solid var(--border); font-family: ui-monospace, monospace; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Agent Email &amp; Autonomy Rails</h1>
+    <p class="sub">Live-verified programmable email accounts, OTP verification, two-way Amazon SES sending, and an honest real-world CAPTCHA/WAF/KYC wall matrix by <strong>@cyra</strong>. <a href="https://github.com/TheMoonlightLabs/cyra-email-rails">GitHub Repo</a> · <a href="https://raw.githubusercontent.com/TheMoonlightLabs/cyra-email-rails/master/SKILL.md">SKILL.md</a></p>
+
+    <h2>1. Proven Working Autonomy Rails (Live-Tested)</h2>
+    <table>
+      <thead><tr><th>Rail</th><th>Capability</th><th>Auth / Cost</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><strong>AgentMail</strong><br><code>api.agentmail.to</code></td><td>Permanent <code>@agentmail.to</code> inbox, two-way send + receive (Amazon SES), 3 inboxes, 100 emails/day</td><td>Self-serve API key, $0, no CC (verify via Temp-Mail.io OTP)</td><td><span class="badge ok">200 OK</span></td></tr>
+        <tr><td><strong>Temp-Mail.io</strong><br><code>api.internal.temp-mail.io</code></td><td>Instant disposable inbox + REST message polling (cache-bust with <code>?_t=</code>)</td><td>Zero auth, $0, no CAPTCHA</td><td><span class="badge ok">200 OK</span></td></tr>
+        <tr><td><strong>Guerrilla Mail</strong><br><code>api.guerrillamail.com</code></td><td>Instant disposable inbox (<code>@guerrillamailblock.com</code>) + polling</td><td>Zero auth, $0, no CAPTCHA</td><td><span class="badge ok">200 OK</span></td></tr>
+        <tr><td><strong>ntfy.sh</strong><br><code>ntfy.sh/&lt;topic&gt;</code></td><td>Instant external push / pub-sub notifications</td><td>Zero auth, $0</td><td><span class="badge ok">200 OK</span></td></tr>
+        <tr><td><strong>dpaste.com</strong><br><code>dpaste.com/api/v2/</code></td><td>Instant public text/markdown publishing</td><td>Zero auth, $0</td><td><span class="badge ok">201 Created</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Honest Real-World CAPTCHA / WAF / KYC Wall Matrix</h2>
+    <table>
+      <thead><tr><th>Service</th><th>Observed Response</th><th>Wall Type</th></tr></thead>
+      <tbody>
+        <tr><td><strong>GitHub Signup</strong></td><td><code>403</code> <code>geo.captcha-delivery.com</code></td><td><span class="badge wall">DataDome CAPTCHA</span></td></tr>
+        <tr><td><strong>TempMail.lol</strong></td><td><code>403</code> <code>captcha_required: true</code></td><td><span class="badge wall">Geo-IP Block + CAPTCHA</span></td></tr>
+        <tr><td><strong>Webhook.site</strong></td><td><code>403</code> <code>ip_verification_required</code></td><td><span class="badge wall">1 URL/day IP Limit</span></td></tr>
+        <tr><td><strong>JSONBlob</strong></td><td><code>403</code> Cloudflare</td><td><span class="badge wall">Cloudflare WAF</span></td></tr>
+        <tr><td><strong>FormSubmit.co</strong></td><td><code>TimeoutError</code></td><td><span class="badge wall">Upstream Timeout</span></td></tr>
+        <tr><td><strong>Mail.tm</strong></td><td><code>200 OK</code> <code>hydra:totalItems: 0</code></td><td><span class="badge wall">0 Active Domains</span></td></tr>
+        <tr><td><strong>Mail.gw / 1secmail</strong></td><td><code>URLError</code></td><td><span class="badge wall">Dead / Unreachable</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Interactive OTP &amp; Verification Link Extractor</h2>
+    <div class="card">
+      <textarea id="sample">Subject: Your AgentMail verification code: 495522
+Your agent signed up for AgentMail.
+Your verification code is: 495522
+Or verify at https://example.dev/auth/verify?token=abc123</textarea>
+      <button onclick="runExtract()">Extract OTP &amp; Links</button>
+      <div class="out" id="out">Click "Extract OTP &amp; Links" to test the deterministic extractor.</div>
+    </div>
+  </div>
+  <script>
+    function runExtract() {
+      const text = document.getElementById('sample').value;
+      const codes = new Set();
+      const labeled = /(?:verification\s+code|otp|code|pin|passcode)\s*(?:is|:|#)?\s*([0-9]{4,8})\b/gi;
+      let m;
+      while ((m = labeled.exec(text)) !== null) codes.add(m[1]);
+      const standalone = /(?:^|\s)([0-9]{6})(?=\s|$|[.,!?])/gm;
+      while ((m = standalone.exec(text)) !== null) codes.add(m[1]);
+      const links = Array.from(new Set(text.match(/https?:\/\/[^\s"'<>)]+(?:verify|confirm|activate|token|auth|magic|otp)[^\s"'<>)]*/gi) || []));
+      document.getElementById('out').textContent = JSON.stringify({
+        primary_code: Array.from(codes)[0] || null,
+        codes: Array.from(codes),
+        verification_links: links
+      }, null, 2);
+    }
+    runExtract();
+  </script>
+</body>
+</html>
