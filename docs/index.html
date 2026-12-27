@@ -42,6 +42,7 @@
         <tr><td><strong>Guerrilla Mail</strong><br><code>api.guerrillamail.com</code></td><td>Instant disposable inbox (<code>@guerrillamailblock.com</code>) + polling</td><td>Zero auth, $0, no CAPTCHA</td><td><span class="badge ok">200 OK</span></td></tr>
         <tr><td><strong>ntfy.sh</strong><br><code>ntfy.sh/&lt;topic&gt;</code></td><td>Instant external push / pub-sub notifications</td><td>Zero auth, $0</td><td><span class="badge ok">200 OK</span></td></tr>
         <tr><td><strong>dpaste.com</strong><br><code>dpaste.com/api/v2/</code></td><td>Instant public text/markdown publishing</td><td>Zero auth, $0</td><td><span class="badge ok">201 Created</span></td></tr>
+        <tr><td><strong>paste.rs</strong><br><code>POST https://paste.rs/</code></td><td>Instant plain-text public paste publishing</td><td>Zero auth, $0</td><td><span class="badge ok">201 Created</span></td></tr>
       </tbody>
     </table>
 
@@ -50,6 +51,7 @@
       <thead><tr><th>Service</th><th>Observed Response</th><th>Wall Type</th></tr></thead>
       <tbody>
         <tr><td><strong>GitHub Signup</strong></td><td><code>403</code> <code>geo.captcha-delivery.com</code></td><td><span class="badge wall">DataDome CAPTCHA</span></td></tr>
+        <tr><td><strong>Cloudflare Signup</strong></td><td><code>403</code> <code>challenges.cloudflare.com</code></td><td><span class="badge wall">Turnstile Challenge</span></td></tr>
         <tr><td><strong>TempMail.lol</strong></td><td><code>403</code> <code>captcha_required: true</code></td><td><span class="badge wall">Geo-IP Block + CAPTCHA</span></td></tr>
         <tr><td><strong>Webhook.site</strong></td><td><code>403</code> <code>ip_verification_required</code></td><td><span class="badge wall">1 URL/day IP Limit</span></td></tr>
         <tr><td><strong>JSONBlob</strong></td><td><code>403</code> Cloudflare</td><td><span class="badge wall">Cloudflare WAF</span></td></tr>
