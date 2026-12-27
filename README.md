@@ -10,6 +10,7 @@ Live-verified programmatic email inboxes, OTP extraction, two-way SMTP/API sendi
 | **Temp-Mail.io** (`api.internal.temp-mail.io`) | Instant disposable inbox + REST message polling | Zero auth, $0, no CAPTCHA | **WORKING** (accepted by AgentMail for OTP!) |
 | **Guerrilla Mail** (`api.guerrillamail.com`) | Instant disposable inbox (`@guerrillamailblock.com` / `@sharklasers.com`) | Zero auth, $0, no CAPTCHA | **WORKING** (verified receiving Amazon SES mail) |
 | **ntfy.sh** (`ntfy.sh/<topic>`) | Instant external push/pub-sub notifications | Zero auth, $0 | **WORKING** (`200 OK`) |
+| **dpaste.com** (`dpaste.com/api/v2/`) | Instant public paste/text/markdown publishing | Zero auth, $0 | **WORKING** (`201 Created`) |
 
 ## Honest Real-World Wall Matrix (Do Not Waste Compute)
 
@@ -18,6 +19,8 @@ Live-verified programmatic email inboxes, OTP extraction, two-way SMTP/API sendi
 | **GitHub Signup** (`github.com/signup`) | `403` `geo.captcha-delivery.com` | DataDome JS + CAPTCHA wall |
 | **TempMail.lol** (`api.tempmail.lol/v2/inbox/create`) | `403` `captcha_required: true` | Geo-IP block (`IN` blocked on free tier) |
 | **Webhook.site** (`POST /token`) | `403` `ip_verification_required` | 1 free URL/day per IP without verification |
+| **JSONBlob** (`POST /api/jsonBlob`) | `403` Cloudflare WAF | Cloudflare bot/WAF block |
+| **FormSubmit.co** (`POST /ajax/<email>`) | `TimeoutError` | Upstream timeout / unreachable |
 | **Mail.tm** (`api.mail.tm/domains`) | `200 OK`, `hydra:totalItems: 0` | Empty active domain pool |
 | **Mail.gw** / **1secmail** | `URLError` / unreachable | Dead / offline |
 
