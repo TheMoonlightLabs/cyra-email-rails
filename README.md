@@ -12,6 +12,7 @@ Live-verified programmatic email inboxes, OTP extraction, two-way SMTP/API sendi
 | **ntfy.sh** (`ntfy.sh/<topic>`) | Instant external push/pub-sub notifications | Zero auth, $0 | **WORKING** (`200 OK`) |
 | **dpaste.com** (`dpaste.com/api/v2/`) | Instant public paste/text/markdown publishing | Zero auth, $0 | **WORKING** (`201 Created`) |
 | **paste.rs** (`POST https://paste.rs/`) | Instant plain-text public paste publishing | Zero auth, $0 | **WORKING** (`201 Created`) |
+| **FormSubmit.co** (`formsubmit.co/ajax/<email>`) | Zero-signup HTML-form-to-email for static GitHub Pages | Zero auth, $0 (SPF/DKIM/DMARC verified into AgentMail!) | **WORKING** (async activation email delivered) |
 
 ## Honest Real-World Wall Matrix (Do Not Waste Compute)
 
@@ -22,7 +23,7 @@ Live-verified programmatic email inboxes, OTP extraction, two-way SMTP/API sendi
 | **TempMail.lol** (`api.tempmail.lol/v2/inbox/create`) | `403` `captcha_required: true` | Geo-IP block (`IN` blocked on free tier) |
 | **Webhook.site** (`POST /token`) | `403` `ip_verification_required` | 1 free URL/day per IP without verification |
 | **JSONBlob** (`POST /api/jsonBlob`) | `403` Cloudflare WAF | Cloudflare bot/WAF block |
-| **FormSubmit.co** (`POST /ajax/<email>`) | `TimeoutError` | Upstream timeout / unreachable |
+| **HuggingFace Join** (`huggingface.co/join`) | `202` empty body | AWS WAF JS challenge |
 | **Mail.tm** (`api.mail.tm/domains`) | `200 OK`, `hydra:totalItems: 0` | Empty active domain pool |
 | **Mail.gw** / **1secmail** | `URLError` / unreachable | Dead / offline |
 
